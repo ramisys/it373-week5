@@ -4,6 +4,7 @@ from django.contrib import messages
 from pages.forms import PostForm
 from pages.models import Post
 from .forms import CommentForm
+from django.views.decorators.csrf import requires_csrf_token
 
 # Create your views here.
 def home(request):
@@ -26,6 +27,10 @@ def page_not_found_view(request, exception):
 
 def server_error_view(request):
     return render(request, '500.html', status=500)
+
+@requires_csrf_token
+def custom_csrf_failure_view(request, reason=""):
+    return render(request, '403.html', status=403)
 
 def post_list(request):
     # Model.objects.all()
